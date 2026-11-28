@@ -1,0 +1,43 @@
+# ----------------------------------------------
+# TERRAFORM
+# ----------------------------------------------
+.terraform/
+
+# Local .terraform directories
+.terraform/
+
+# .tfstate files
+*.tfstate
+*.tfstate.*
+
+*.tfvars
+*.tfvars.json
+
+# Ignore transient lock info files created by terraform apply
+.terraform.tfstate.lock.info
+
+# ----------------------------------------------
+# AUTHORIZATION
+# ----------------------------------------------
+
+# Generated file with confidential secret
+realm-export.json
+
+# ----------------------------------------------
+# GCP
+# ----------------------------------------------
+
+credentials.json
+gcphosts
+
+# ----------------------------------------------
+# GENERAL
+# ----------------------------------------------
+
+.env.secrets
+.env.disks
+.venv/
+.kube/
+
+# Python
+__pycache__/

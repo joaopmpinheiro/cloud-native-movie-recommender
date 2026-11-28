@@ -1,0 +1,37 @@
+mimir-distributed:
+  compactor:
+    persistentVolume:
+      enabled: false
+
+  kafka:
+    persistence:
+      enabled: false
+
+  rollout_operator:
+    enabled: false
+
+  ingester:
+    persistentVolume:
+      enabled: false
+    zoneAwareReplication:
+      enabled: false
+
+  store_gateway:
+    persistentVolume:
+      enabled: false
+    zoneAwareReplication:
+      enabled: false
+
+  minio:
+    persistence:
+      enabled: false
+
+  alertmanager:
+    enabled: false
+  ruler:
+    enabled: false
+  overrides_exporter:
+    enabled: false
+
+  query_scheduler:
+    replicas: 1

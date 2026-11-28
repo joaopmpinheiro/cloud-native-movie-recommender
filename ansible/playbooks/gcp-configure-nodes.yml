@@ -1,0 +1,39 @@
+---
+# file: ansible-gcp-servers-setup-all.yml
+# configures the server instances
+# This Playbook has Three Plays: one for critical configurations in all servers
+# A second one for installing software in web servers
+# a third one to install software in the Load Balancer server
+
+# This First Play Sets up critical configuration on servers
+- hosts: all
+  # as the systems are not yet "known" by Ansible Facts cannot be gathered yet
+  gather_facts: no
+  become: yes
+  connection: ssh
+  become_method: sudo
+  become_user: root
+
+  pre_tasks:
+    - name: Wait for instances to become reachable via SSH
+      ansible.builtin.wait_for_connection:
+        delay: 5         # Wait 5 seconds before making the first attempt
+        timeout: 300     # Keep trying for up to 5 minutes (300 seconds)
+        connect_timeout: 5
+
+    - name: Gather facts after connection is established
+      ansible.builtin.setup:
+    # To operate remotely in critical files without direct user input
+    - name: Remove require tty - alt
+      lineinfile:
+        regexp: "requiretty"
+        dest: /etc/sudoers.d/os_defaults
+        state: absent
+    # Giving permissions in sudoers for system critical files (see https://docs.ansible.com/ansible/latest/modules/lineinfile_module.html)
+    - name: Validate the sudoers file before saving  not to require password
+      lineinfile:
+        dest: /etc/sudoers
+        state: present
+        regexp: '^%ADMIN ALL='
+        line: '%ADMIN ALL=(ALL) NOPASSWD: ALL'
+        validate: /usr/sbin/visudo -cf %s

@@ -1,0 +1,23 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: ${PROFILES_SERVICE_NAME}
+spec:
+  parentRefs:
+    - name: default-gateway
+      namespace: kgateway-system
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: ${PROFILES_PATH}
+      # TODO:
+      # filters:
+      #   - type: URLRewrite
+      #     urlRewrite:
+      #       path:
+      #         type: ReplacePrefixMatch
+      #         replacePrefixMatch: /
+      backendRefs:
+        - name: ${PROFILES_SERVICE_NAME}
+          port: ${PROFILES_SERVICE_PORT}

@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ${PROFILES_SERVICE_NAME}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: ${PROFILES_SERVICE_NAME}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: ${PROFILES_SERVICE_NAME}
+
+    spec:
+      containers:
+        - name: profiles-service
+          image: ${PROFILES_SERVICE_IMAGE}
+          imagePullPolicy: Never
+          envFrom:
+          - configMapRef:
+              name: ${PROFILES_SERVICE_NAME}

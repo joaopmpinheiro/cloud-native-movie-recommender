@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ${INFERENCE_SERVICE_NAME}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: ${INFERENCE_SERVICE_NAME}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: ${INFERENCE_SERVICE_NAME}
+    spec:
+      containers:
+        - name: inference-service
+          image: ${INFERENCE_SERVICE_IMAGE}
+          imagePullPolicy: Never
+          ports:
+            - containerPort: "${INFERENCE_SERVICE_PORT}"
+          envFrom:
+            - configMapRef:
+                name: ${INFERENCE_SERVICE_NAME}

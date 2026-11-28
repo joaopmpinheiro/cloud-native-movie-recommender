@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ${PROFILES_SERVICE_NAME}
+data:
+  # TODO: Find a workaround to use "${PROFILES_CONTAINER_PORT}", it doesnt work here because of how
+  # envsubst acts on the var, it substitues de values but parses the PORT to a number instead of a string
+  PORT: "3000"
+  DATABASE_URL: "postgresql://${PROFILES_DB_USER}:${PROFILES_DB_PASSWORD}@${PROFILES_DB_SERVICE_NAME}:5432/${PROFILES_DB_NAME}"
+  KEYCLOAK_ISSUER: "${KEYCLOAK_ISSUER}"
+  KEYCLOAK_JWKS_URL: "http://${KEYCLOAK_SERVICE_NAME}.${KEYCLOAK_NAMESPACE}.svc:${KEYCLOAK_SERVICE_PORT}${KEYCLOAK_PATH}/realms/${KEYCLOAK_APP_REALM}/protocol/openid-connect/certs"
+  AUDIENCE: ${PROFILES_AUDIENCE}
+  CACHE_AGENT_URL: "http://${CACHE_SERVICE_NAME}.${CACHE_NAMESPACE}.svc:${CACHE_SERVICE_PORT}"
